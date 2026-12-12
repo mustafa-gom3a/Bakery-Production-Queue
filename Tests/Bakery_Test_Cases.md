@@ -1,4 +1,4 @@
-# Bakery Production Queue — Testing Table
+# CS_212_Bakery_Production_Queue — Testing Table
 
 **Project:** #95 Bakery Production Queue (CS212 – Data Structures)
 **Structure mapping:** Linked List → Recipes | Queue → Orders awaiting ovens | Stack → Finished batches | BST → Order lookup by ID
