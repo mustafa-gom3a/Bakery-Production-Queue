@@ -1,4 +1,4 @@
-# Bakery Production Queue
+# CS212_Bakery_Production_Queue
 CS212 – Data Structures | Team 95 | Section 7237
 
 ## Description
