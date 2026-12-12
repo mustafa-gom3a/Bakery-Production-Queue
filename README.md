@@ -14,13 +14,6 @@ Console application (C++) managing a bakery's production workflow:
 
 ## How to Compile and Run
 
-### Using g++ (Windows / Linux / macOS)
-```bash
-cd Source_Code
-g++ BakeryProductionQueue.cpp -o bakery
-./bakery          # Linux / macOS
-bakery.exe        # Windows
-```
 
 ### Using Visual Studio
 1. Create a new Empty C++ Console project.
