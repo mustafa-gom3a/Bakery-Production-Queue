@@ -1,6 +1,5 @@
 #include <iostream>
 #include <string>
-#include <sstream>
 using namespace std;
 struct RecipeNode {
     int recipeID;
@@ -36,33 +35,7 @@ QueueNode* frontQ = NULL;
 QueueNode* rearQ = NULL;
 StackNode* topStack = NULL;
 BSTNode* root = NULL;
-bool recipeIsUsed(int recipeID);  
-int readInt(string message) {
-    int value;
-    string line;
-    while (true) {
-        cout << message;
-        getline(cin, line);
-        stringstream ss(line);
-        if (ss >> value) {
-            ss >> ws;
-            if (ss.eof())
-                return value;
-        }
-        cout << "Invalid input! Enter a valid number.\n";
-    }
-}
-string readText(string message) {
-    string value;
-    do {
-        cout << message;
-        getline(cin, value);
-        if (value.empty())
-            cout << "Input cannot be empty!\n";
-
-    } while (value.empty());
-    return value;
-}
+bool recipeIsUsed(int recipeID);
 RecipeNode* searchRecipeByID(int id) {
     RecipeNode* current = recipeHead;
     while (current != NULL) {
@@ -73,17 +46,22 @@ RecipeNode* searchRecipeByID(int id) {
     return NULL;
 }
 void addRecipe() {
-    int id = readInt("Enter Recipe ID: ");
+    int id;
+    cout << "Enter Recipe ID: ";
+    cin >> id;
+    cin.ignore(1000, '\n');
     if (id <= 0 || searchRecipeByID(id) != NULL) {
         cout << "Invalid or duplicate Recipe ID!\n";
         return;
     }
     RecipeNode* newNode = new RecipeNode;
     newNode->recipeID = id;
-    newNode->name = readText("Enter Recipe Name: ");
-    newNode->ingredients = readText("Enter Ingredients: ");
-    newNode->preparationTime =
-        readInt("Enter Preparation Time (minutes): ");
+    cout << "Enter Recipe Name: ";
+    getline(cin, newNode->name);
+    cout << "Enter Ingredients: ";
+    getline(cin, newNode->ingredients);
+    cout << "Enter Preparation Time (minutes): ";
+    cin >> newNode->preparationTime;
     if (newNode->preparationTime <= 0) {
         cout << "Invalid preparation time!\n";
         delete newNode;
@@ -122,7 +100,9 @@ void searchRecipeByName() {
         cout << "No recipes available.\n";
         return;
     }
-    string name = readText("Enter Recipe Name: ");
+    string name;
+    cout << "Enter Recipe Name: ";
+    getline(cin, name);
     RecipeNode* current = recipeHead;
     bool found = false;
     while (current != NULL) {
@@ -141,7 +121,9 @@ void searchRecipeByName() {
         cout << "Recipe not found!\n";
 }
 void deleteRecipe() {
-    int id = readInt("Enter Recipe ID to delete: ");
+    int id;
+    cout << "Enter Recipe ID to delete: ";
+    cin >> id;
     RecipeNode* current = recipeHead;
     RecipeNode* previous = NULL;
     while (current != NULL && current->recipeID != id) {
@@ -377,21 +359,26 @@ void addOrder() {
         return;
     }
     Order newOrder;
-    newOrder.orderID = readInt("Enter Order ID: ");
+    cout << "Enter Order ID: ";
+    cin >> newOrder.orderID;
+    cin.ignore(1000, '\n');
     if (newOrder.orderID <= 0 ||
         searchOrder(root, newOrder.orderID) != NULL) {
         cout << "Invalid or duplicate Order ID!\n";
         return;
     }
-    newOrder.customerName = readText("Enter Customer Name: ");
-    newOrder.recipeID = readInt("Enter Recipe ID: ");
+    cout << "Enter Customer Name: ";
+    getline(cin, newOrder.customerName);
+    cout << "Enter Recipe ID: ";
+    cin >> newOrder.recipeID;
     RecipeNode* recipe =
         searchRecipeByID(newOrder.recipeID);
     if (recipe == NULL) {
         cout << "Recipe does not exist!\n";
         return;
     }
-    newOrder.quantity = readInt("Enter Quantity: ");
+    cout << "Enter Quantity: ";
+    cin >> newOrder.quantity;
     if (newOrder.quantity <= 0) {
         cout << "Invalid quantity!\n";
         return;
@@ -403,7 +390,9 @@ void addOrder() {
     cout << "Order is now waiting for the oven.\n";
 }
 void searchOrderMenu() {
-    int id = readInt("Enter Order ID: ");
+    int id;
+    cout << "Enter Order ID: ";
+    cin >> id;
     BSTNode* result = searchOrder(root, id);
     if (result == NULL) {
         cout << "Order not found!\n";
@@ -417,7 +406,9 @@ void searchOrderMenu() {
     cout << "Status: " << result->data.status << endl;
 }
 void updateOrder() {
-    int id = readInt("Enter Order ID to update: ");
+    int id;
+    cout << "Enter Order ID to update: ";
+    cin >> id;
     BSTNode* result = searchOrder(root, id);
     if (result == NULL) {
         cout << "Order not found!\n";
@@ -430,14 +421,18 @@ void updateOrder() {
     cout << "\n1. Update Customer Name\n";
     cout << "2. Update Recipe\n";
     cout << "3. Update Quantity\n";
-    int choice = readInt("Choose: ");
+    int choice;
+    cout << "Choose: ";
+    cin >> choice;
     switch (choice) {
     case 1:
-        result->data.customerName =
-            readText("Enter New Customer Name: ");
+        cout << "Enter New Customer Name: ";
+        getline(cin, result->data.customerName);
         break;
     case 2: {
-        int recipeID = readInt("Enter New Recipe ID: ");
+        int recipeID;
+        cout << "Enter New Recipe ID: ";
+        cin >> recipeID;
         if (searchRecipeByID(recipeID) == NULL) {
             cout << "Recipe not found!\n";
             return;
@@ -446,7 +441,9 @@ void updateOrder() {
         break;
     }
     case 3: {
-        int quantity = readInt("Enter New Quantity: ");
+        int quantity;
+        cout << "Enter New Quantity: ";
+        cin >> quantity;
         if (quantity <= 0) {
             cout << "Invalid quantity!\n";
             return;
@@ -461,7 +458,9 @@ void updateOrder() {
     cout << "Order updated successfully!\n";
 }
 void cancelOrder() {
-    int id = readInt("Enter Order ID to cancel: ");
+    int id;
+    cout << "Enter Order ID to cancel: ";
+    cin >> id;
     BSTNode* result = searchOrder(root, id);
     if (result == NULL) {
         cout << "Order not found!\n";
@@ -563,7 +562,9 @@ int main() {
         cout << "19. Show Statistics\n";
         cout << "0. Exit\n";
         cout << "====================================\n";
-        choice = readInt("Enter Your Choice: ");
+        cout << "Enter Your Choice: ";
+        cin >> choice;
+        cin.ignore(1000, '\n');
         switch (choice) {
         case 1:
             addRecipe();
