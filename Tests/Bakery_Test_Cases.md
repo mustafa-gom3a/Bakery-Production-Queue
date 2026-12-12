@@ -3,7 +3,7 @@
 **Project:** #95 Bakery Production Queue (CS212 – Data Structures)
 **Structure mapping:** Linked List → Recipes | Queue → Orders awaiting ovens | Stack → Finished batches | BST → Order lookup by ID
 
-> This table covers only the tests shown in the execution screenshots (Screenshots 1–20).
+> This table covers only the tests shown in the execution screenshots (Screenshots 1–26).
 
 | ID | Screenshot | Menu Choice | Test Input | Expected Output | Actual Output | Outcome |
 |----|-----------|-------------|-----------|-----------------|---------------|---------|
@@ -11,8 +11,8 @@
 | T2 | 2 | 1 | Recipe ID `101`, Name `Chocolate Cake`, Ingredients `Chocolate, Milk, Flour`, Time `45` | Recipe is added | `Recipe added successfully!` | Pass |
 | T3 | 3 | 1 | Recipe ID `102`, Name `Vanilla Cake`, Ingredients `Vanilla, Milk, Flour`, Time `35` | Recipe is added | `Recipe added successfully!` | Pass |
 | T4 | 4 | 1 | Recipe ID `103`, Name `croissant`, Ingredients `Butter, Flour, Milk`, Time `25` | Recipe is added | `Recipe added successfully!` | Pass |
-| T5 | 5 | 2 | Display all recipes | Recipes listed with ID, name, ingredients and preparation time | Recipes 101 and 102 displayed with their details | Pass |
-| T6 | 6 | 3 | Recipe Name `Croissant` | Recipe details shown (search by exact name) | `Recipe Found!` ID: 103, Name: Croissant, Ingredients: Butter , Milk , Flour, Preparation Time: 30 minutes | Pass |
+| T5 | 5 | 2 | Display all recipes | All recipes listed in insertion order with ID, name, ingredients and preparation time | `RECIPES`: 101 (Chocolate Cake, 45 min), 102 (Vanilla Cake, 35 min), 103 (Croissant, 25 min) | Pass |
+| T6 | 6 | 3 | Recipe Name `Croissant` | Recipe details shown (search by exact name) | `Recipe Found!` ID: 103, Name: Croissant, Ingredients: Butter , Milk , Flour, Preparation Time: 25 minutes | Pass |
 | T7 | 7 | 4 | Recipe ID `103` (not used by any order) | Recipe is removed from the list | `Recipe deleted successfully!` | Pass |
 | T8 | 8 | 1 | Recipe ID `104`, Name `Donut`, Ingredients `Cocoa , Milk , Eggs`, Time `25` | Recipe is added | `Recipe added successfully!` | Pass |
 | T9 | 9 | 5 | Order ID `20`, Customer `Ali`, Recipe ID `101`, Quantity `3` | Order is added to the BST and the oven queue with status Waiting | `Order added successfully!` / `Order is now waiting for the oven.` | Pass |
